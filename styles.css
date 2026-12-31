@@ -1013,13 +1013,21 @@ audio{
   flex-shrink:0;
 }
 
-/* Home photo: sized to the viewport and anchored to the bottom, so it always meets the footer */
+/* Home photo: fills the space under the header and always reaches the footer.
+   Any excess height is cropped at the bottom; proportions never change. */
 @media (min-width: 861px){
+  .home-page .home-photo{
+    align-items: flex-start !important;
+    padding-top: 22px !important;
+  }
+
   .home-page .home-photo img{
     flex: none !important;
-    width: min(130%, calc(100vh - 52px)) !important;
+    width: min(153%, calc((100vh - 52px) * 1.18)) !important;
     max-width: none !important;
     height: auto !important;
     aspect-ratio: 1 / 1;
+    margin: auto 0 0 !important;
+    transform: translateX(25.4%);
   }
 }
