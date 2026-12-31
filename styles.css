@@ -1,3 +1,23 @@
+@font-face{
+  font-family:"Bricolage Grotesque";
+  src:url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+}
+@font-face{
+  font-family:"DM Sans";
+  src:url("/fonts/dm-sans.woff2") format("woff2");
+  font-weight:100 1000;
+  font-display:swap;
+}
+@font-face{
+  font-family:"DM Sans";
+  src:url("/fonts/dm-sans-italic.woff2") format("woff2");
+  font-weight:100 1000;
+  font-style:italic;
+  font-display:swap;
+}
+
 :root{
   --bg:#1a1108;
   --text:#f0ede8;
@@ -17,7 +37,7 @@ html,body{
 }
 
 body{
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:"DM Sans", Arial, Helvetica, sans-serif;
   background:var(--bg);
   color:var(--text);
   line-height:1.5;
@@ -1127,4 +1147,75 @@ body:not(.home-page):not(.newsletter-page) > main{ flex:1 0 auto; }
   }
 
   .contact-page .contact-card{ padding:1rem 1.1rem; }
+}
+
+/* Headline font */
+h1,
+h2,
+.brand{
+  font-family:"Bricolage Grotesque", Arial, Helvetica, sans-serif;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+
+h2{ font-weight:700; letter-spacing:-.01em; }
+.brand{ font-size:1.08rem; letter-spacing:0; }
+.page h1{ font-size:clamp(2.2rem, 4.4vw, 3.3rem); line-height:1; margin-bottom:.8rem; }
+.home-page .home-copy h1{ font-size:clamp(2.4rem, 4.8vw, 3.75rem); line-height:1; margin-bottom:.6rem; }
+
+/* Instagram clips: the video's height is always 1.25x its width, so cap our frame just
+   above where Instagram's white bar starts. The iframe itself is untouched. */
+.clips-col{ container-type:inline-size; }
+.ig-clip{ height:min(600px, calc(125cqw - 15px)); }
+@media (max-width: 860px){ .ig-clip{ height:min(500px, calc(125cqw - 15px)); } }
+@media (max-width: 600px){ .ig-clip{ height:min(440px, calc(125cqw - 15px)); } }
+
+/* Stand Up page: featured set, with shows and the monologue alongside */
+.standup-feature{
+  display:grid;
+  grid-template-columns:minmax(0, 1.9fr) minmax(0, 1fr);
+  gap:1.5rem;
+  align-items:start;
+  margin-top:.4rem;
+}
+
+.standup-side{
+  display:flex;
+  flex-direction:column;
+  gap:1.25rem;
+}
+
+.standup-page .yt-embed-wrap{ border-radius:14px; }
+.standup-page .video-context{ margin-top:.6rem; }
+
+.standup-page .upcoming-shows{
+  max-width:none;
+  margin:0;
+  padding:1.2rem 1.3rem 1.3rem;
+  border-radius:14px;
+}
+
+.standup-page .upcoming-shows h2{ font-size:1.25rem; color:#e8c054; }
+.standup-page .upcoming-shows p{ margin:0 0 1rem; }
+.standup-page .upcoming-shows p a{ font-weight:600; }
+
+.follow-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.6rem 1.05rem;
+  border-radius:999px;
+  background:#e8c054;
+  color:#1a1108;
+  font-weight:700;
+  font-size:.95rem;
+  transition:background .15s;
+}
+
+.follow-btn:hover,
+.follow-btn:focus-visible{ background:#f3d273; text-decoration:none; }
+.follow-btn svg{ width:18px; height:18px; fill:currentColor; }
+
+@media (max-width: 860px){
+  .standup-feature{ grid-template-columns:minmax(0,1fr); }
 }
