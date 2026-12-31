@@ -1266,3 +1266,8 @@ h2{ font-weight:700; letter-spacing:-.01em; }
   .about-page .about-photo-wrap.about-photo-top{ margin-bottom:2rem !important; }
   .about-page .bio{ font-size:1.05rem; }
 }
+
+/* Make the acting name stand out in the credit line */
+.sag-credit strong{ color:var(--text); font-weight:700; }
+.about-page .sag-credit{ margin-bottom:.5rem; font-size:1.05rem; }
+.about-page:not(.newsletter-page) main h1{ margin-bottom:.8rem; }
