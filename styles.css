@@ -1012,3 +1012,14 @@ audio{
   display:block;
   flex-shrink:0;
 }
+
+/* Home photo: sized to the viewport and anchored to the bottom, so it always meets the footer */
+@media (min-width: 861px){
+  .home-page .home-photo img{
+    flex: none !important;
+    width: min(130%, calc(100vh - 52px)) !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+  }
+}
