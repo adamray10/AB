@@ -1219,3 +1219,50 @@ h2{ font-weight:700; letter-spacing:-.01em; }
 @media (max-width: 860px){
   .standup-feature{ grid-template-columns:minmax(0,1fr); }
 }
+
+/* Roomier spacing on the inner pages; top space grows a little with taller windows */
+.contact-page main.page,
+.standup-page main.page,
+.about-page:not(.newsletter-page) main.page{
+  padding-top:clamp(1.8rem, 5.5vh, 3.75rem) !important;
+  padding-bottom:3.5rem !important;
+}
+
+.contact-page main h1,
+.standup-page main h1{ margin-bottom:1.6rem; }
+
+/* Contact */
+.contact-page .contact-grid{ gap:1.35rem; margin-top:0; }
+.contact-page .contact-card{ padding:1.5rem 1.6rem; border-radius:14px; }
+.contact-page .contact-card h2{ margin-bottom:.65rem; }
+.contact-page .contact-card p{ margin-bottom:.35rem; }
+.contact-page .contact-card p:last-child{ margin-bottom:0; }
+.contact-page .contact-heading{ margin:3rem 0 .4rem; font-size:1.65rem; }
+.contact-page .sag-credit{ margin-bottom:1.35rem; font-size:1.05rem; }
+.contact-page .sag-credit strong{ color:var(--text); font-weight:700; }
+
+/* Stand Up */
+.standup-feature{ gap:2.25rem; margin-top:0; }
+.standup-side{ gap:2rem; }
+.standup-page .upcoming-shows{ padding:1.6rem 1.7rem 1.75rem; }
+.standup-page .upcoming-shows h2{ margin-bottom:.7rem; }
+.standup-page .upcoming-shows p{ margin-bottom:1.35rem; line-height:1.65; }
+.standup-page .video-context{ margin-top:.9rem; font-size:.97rem; }
+
+/* About */
+.about-page:not(.newsletter-page) main h1{ margin-bottom:1rem; }
+.about-page .credit-line{ margin-bottom:2rem; font-size:1rem; line-height:1.7; }
+.about-page .about-photo-wrap.about-photo-top{ margin:0 0 2.75rem !important; }
+.about-page .about-photo{ max-width:500px; border-radius:14px; }
+.about-page .bio{ max-width:44rem; font-size:1.1rem; }
+.about-page .bio p{ margin-bottom:1.6rem !important; line-height:1.8 !important; }
+.about-page .bio p:last-child{ margin-bottom:0 !important; }
+
+@media (max-width: 600px){
+  .contact-page .contact-grid{ gap:1rem; }
+  .contact-page .contact-card{ padding:1.25rem 1.3rem; }
+  .contact-page .contact-heading{ margin-top:2.5rem; }
+  .standup-page .upcoming-shows{ padding:1.35rem 1.4rem 1.5rem; }
+  .about-page .about-photo-wrap.about-photo-top{ margin-bottom:2rem !important; }
+  .about-page .bio{ font-size:1.05rem; }
+}
