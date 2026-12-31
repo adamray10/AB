@@ -7,8 +7,7 @@
   <meta name="description" content="Voice-over reels for comedian and SAG-AFTRA actor Adam Banerjee (also credited as Adam B. Rai): Video Game, Anime, Animation, Podcast, and Promo. Based in Los Angeles." />
   <link rel="canonical" href="https://www.adambanerjee.com/vo" />
   <link rel="icon" type="image/png" href="/Favicon.png" />
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
 </head>
 <body>
 
@@ -37,39 +36,29 @@
       </p>
 
       <section class="reel-list">
-        <article class="reel-card">
-          <h2>&#127918; Video Game Reel</h2>
-          <audio preload="none">
-            <source src="/Video%20Game%20Reel.mp3" type="audio/mpeg" />
-          </audio>
+        <article class="reel-card" data-duration="61" data-peaks="56,35,40,42,47,57,38,40,21,31,42,45,39,100,89,47,42,74,100,85,33,25,26,63,39,51,51,36,59,31,48,31,54,50,52,41,30,52,67,37,77,68,14,28,99,79,34,78,89,14,79,100,52,51,51,61,56,79,56,59,85,56,12,12">
+          <h2>Video Game Reel</h2>
+          <audio controls preload="none" src="/Video%20Game%20Reel.mp3"></audio>
         </article>
 
-        <article class="reel-card">
-          <h2>&#9889; Anime Reel</h2>
-          <audio preload="none">
-            <source src="/Anime%20Reel.mp3" type="audio/mpeg" />
-          </audio>
+        <article class="reel-card" data-duration="58" data-peaks="55,75,65,59,67,89,78,32,61,59,77,59,62,68,82,100,61,83,68,62,36,67,49,100,49,29,100,82,38,12,55,47,35,77,60,62,49,63,69,72,43,73,31,56,61,62,45,15,38,86,51,24,20,21,26,23,30,45,48,30,27,51,31,12">
+          <h2>Anime Reel</h2>
+          <audio controls preload="none" src="/Anime%20Reel.mp3"></audio>
         </article>
 
-        <article class="reel-card">
-          <h2>&#127916; Animation Reel</h2>
-          <audio preload="none">
-            <source src="/Animation%20Reel.mp3" type="audio/mpeg" />
-          </audio>
+        <article class="reel-card" data-duration="60" data-peaks="78,58,39,14,14,12,36,52,32,65,63,35,66,42,48,41,67,42,40,67,54,40,56,63,30,53,12,45,75,77,45,87,56,80,50,52,66,76,64,66,91,88,59,89,56,100,92,87,89,73,58,92,61,50,79,57,100,92,72,94,84,78,73,100">
+          <h2>Animation Reel</h2>
+          <audio controls preload="none" src="/Animation%20Reel.mp3"></audio>
         </article>
 
-        <article class="reel-card">
-          <h2>&#127897; Podcast Reel</h2>
-          <audio preload="none">
-            <source src="/Podcast%20Reel.mp3" type="audio/mpeg" />
-          </audio>
+        <article class="reel-card" data-duration="54" data-peaks="55,49,70,78,70,100,71,50,87,72,100,45,53,99,33,69,70,61,66,12,100,67,43,69,52,85,29,79,67,65,75,62,28,68,66,28,70,50,70,18,69,83,64,65,12,46,51,51,44,58,43,75,56,42,70,74,43,84,37,34,55,67,50,21">
+          <h2>Podcast Reel</h2>
+          <audio controls preload="none" src="/Podcast%20Reel.mp3"></audio>
         </article>
 
-        <article class="reel-card">
-          <h2>&#128226; Promo Reel</h2>
-          <audio preload="none">
-            <source src="/Promo%20Reel.mp3" type="audio/mpeg" />
-          </audio>
+        <article class="reel-card" data-duration="58" data-peaks="86,69,75,94,96,73,57,55,89,61,37,92,83,87,93,88,100,69,94,100,56,63,80,73,51,69,84,75,71,73,40,89,69,71,42,77,79,79,84,77,77,76,73,84,79,85,88,75,76,67,89,85,100,61,85,96,95,89,92,95,74,83,65,12">
+          <h2>Promo Reel</h2>
+          <audio controls preload="none" src="/Promo%20Reel.mp3"></audio>
         </article>
       </section>
 
@@ -108,12 +97,6 @@
   </div>
 </footer>
 
-<script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
-<script>
-  document.querySelectorAll('audio').forEach(function(el) {
-    new Plyr(el, { controls: ['play', 'progress', 'current-time', 'mute', 'volume'] });
-  });
-</script>
-<script src="/script.js"></script>
+<script src="/script.js?v=2"></script>
 </body>
 </html>

@@ -339,46 +339,107 @@ nav a.active{
 }
 
 .reel-card{
+  --p:0;
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr);
+  column-gap:1rem;
+  align-items:center;
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:.92rem;
+  border-radius:16px;
+  padding:.85rem 1.1rem .85rem .9rem;
   background:#221509;
+  transition:border-color .2s, background .2s;
+}
+
+.reel-card:hover,
+.reel-card.is-playing{
+  border-color:#6b5223;
+  background:#291a0b;
 }
 
 .reel-card h2{
-  margin:0 0 .45rem;
-  font-size:1.04rem;
+  margin:0;
+  font-size:1.02rem;
+  line-height:1.2;
 }
 
-audio{
+/* Without JavaScript the browser's own player shows instead */
+.reel-card > audio{
+  grid-column:1 / -1;
   width:100%;
+  margin-top:.5rem;
 }
 
-/* Plyr dark theme overrides */
-.plyr--audio .plyr__controls{
-  background:#221509;
-  border:1px solid var(--line);
-  border-radius:8px;
+.reel-play{
+  width:52px;
+  height:52px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#e8c054;
+  color:#1a1108;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:transform .15s, background .15s;
 }
 
-.plyr--audio .plyr__control{
-  color:var(--text);
+.reel-play:hover{ background:#f3d273; transform:scale(1.05); }
+.reel-play:focus-visible{ outline:2px solid var(--text); outline-offset:3px; }
+.reel-play svg{ width:22px; height:22px; fill:currentColor; display:block; }
+.reel-play .i-pause,
+.is-playing .reel-play .i-play{ display:none; }
+.is-playing .reel-play .i-pause{ display:block; }
+
+.reel-body{ min-width:0; }
+
+.reel-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1rem;
 }
 
-.plyr--audio .plyr__control:hover,
-.plyr--audio .plyr__control:focus{
-  background:var(--line);
-  color:var(--text);
+.reel-time{
+  font-size:.82rem;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
 
-.plyr__progress__buffer,
-.plyr__volume__track{
-  background:var(--line);
+.reel-wave{
+  position:relative;
+  height:34px;
+  margin-top:.4rem;
+  display:flex;
+  align-items:center;
+  gap:2px;
 }
 
-.plyr__progress input[type=range]::-webkit-slider-runnable-track,
-.plyr__volume input[type=range]::-webkit-slider-runnable-track{
-  background:var(--line);
+.reel-wave i{
+  flex:1 1 0;
+  min-width:1px;
+  border-radius:2px;
+  background:#5a4630;
+  transition:background .15s;
+}
+
+.reel-wave i.on{ background:#e8c054; }
+
+.reel-wave input{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+}
+
+.reel-wave:has(input:focus-visible){
+  outline:2px solid var(--text);
+  outline-offset:3px;
+  border-radius:4px;
 }
 
 /* Stand Up */
@@ -975,17 +1036,6 @@ audio{
   }
 }
 
-/* Contact page */
-.contact-page .page{
-  min-height: 88vh;
-  padding-bottom: 10rem;
-}
-
-/* Stand Up page */
-.standup-page .page{
-  min-height: 88vh;
-}
-
 /* VO page Disney credit strip */
 .vo-credit-strip{
   margin-top:.85rem;
@@ -1030,4 +1080,51 @@ audio{
     margin: auto 0 0 !important;
     transform: translateX(25.4%);
   }
+}
+
+/* Inner pages: footer always sits at the bottom of the window, with no extra scrolling */
+body:not(.home-page):not(.newsletter-page){
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+
+body:not(.home-page):not(.newsletter-page) > main{ flex:1 0 auto; }
+
+/* Contact page */
+.contact-page .contact-grid{
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:1rem;
+  margin-top:.9rem;
+}
+
+.contact-page .contact-card{ padding:1.2rem 1.3rem; }
+.contact-page .contact-card h2{ font-size:1.08rem; }
+.contact-page .contact-card a{ font-size:.98rem; overflow-wrap:anywhere; }
+
+.contact-card--booking{
+  background:#e8c054 !important;
+  border-color:#e8c054 !important;
+}
+
+.contact-card--booking h2,
+.contact-card--booking p:first-of-type,
+.contact-card--booking a{ color:#1a1108 !important; }
+.contact-card--booking a{ font-weight:700; }
+
+.contact-heading{
+  margin:2rem 0 .25rem;
+  font-size:1.4rem;
+}
+
+.contact-page .sag-credit{ margin-bottom:0; }
+
+@media (max-width: 600px){
+  .contact-page .contact-grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:.75rem;
+  }
+
+  .contact-page .contact-card{ padding:1rem 1.1rem; }
 }
