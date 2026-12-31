@@ -19,7 +19,7 @@
     body.newsletter-page main.page {
       flex: 1 0 auto;
       position: relative;
-      padding-bottom: 0;
+      padding-bottom: 0 !important;
       overflow: visible;
     }
 
@@ -33,8 +33,6 @@
       width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
     }
 
     .newsletter-page .newsletter-layout {
@@ -47,6 +45,8 @@
 
     .newsletter-page .newsletter-content {
       min-width: 0;
+      position: relative;
+      z-index: 1;
       text-align: left;
       padding-bottom: 1.8rem;
     }
@@ -68,9 +68,9 @@
 
     .newsletter-page .newsletter-photo {
       position: absolute;
-      right: -11.5rem;
-      bottom: -18.5rem;
-      width: min(60vw, 720px);
+      right: calc((100% - min(100%, 1080px)) / 2 - 11.5rem);
+      bottom: 0;
+      width: min(60vw, 720px, calc(100vh - 110px));
       min-width: 0;
       display: flex;
       justify-content: flex-end;
@@ -81,8 +81,8 @@
     }
 
     .newsletter-page .newsletter-photo img {
-      width: min(174%, 1160px);
-      max-width: 1160px;
+      width: 100%;
+      max-width: 720px;
       height: auto;
       display: block;
       transform: translateX(7rem);
