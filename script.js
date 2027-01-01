@@ -115,3 +115,86 @@ document.querySelectorAll('.ig-clip[data-src]').forEach(function(clip) {
     state();
   });
 })();
+
+// Upcoming shows, read from /shows.json. A show drops off 3 hours after it starts.
+// With nothing upcoming (or if the file can't load), the Instagram message in the page stays.
+(function() {
+  var boxes = document.querySelectorAll('[data-shows]');
+  if (!boxes.length || !window.fetch) { return; }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text) { e.textContent = text; }
+    return e;
+  }
+
+  function link(cls, href, text) {
+    var a = el('a', cls, text);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  // Dates and times are read straight from the text, so they always show in the venue's local time.
+  function parts(starts) {
+    var m = starts.match(/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/).map(Number);
+    var d = new Date(Date.UTC(m[1], m[2] - 1, m[3]));
+    return {
+      day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()],
+      month: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1],
+      date: m[3],
+      time: (m[4] % 12 || 12) + ':' + ('0' + m[5]).slice(-2) + (m[4] < 12 ? ' AM' : ' PM')
+    };
+  }
+
+  function row(s, full) {
+    var p = parts(s.starts);
+    var li = el('li', 'show');
+    var when = el('time', 'show-date');
+    when.dateTime = s.starts;
+    when.appendChild(el('span', 'show-month', p.month));
+    when.appendChild(el('span', 'show-day', String(p.date)));
+    li.appendChild(when);
+
+    var info = el('div', 'show-info');
+    info.appendChild(el('p', 'show-when', p.day + ' · ' + p.time));
+    info.appendChild(el(full ? 'h2' : 'h3', 'show-name', s.show));
+    info.appendChild(el('p', 'show-venue', s.venue + ', ' + s.city));
+    if (full && s.address) {
+      info.appendChild(link('show-address', 'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(s.venue + ', ' + s.address), s.address));
+    }
+    if (s.entry) { info.appendChild(el('p', 'show-entry', s.entry)); }
+    li.appendChild(info);
+    if (full && s.link) { li.appendChild(link('show-link', s.link, s.linkLabel || 'Details')); }
+    return li;
+  }
+
+  function done() { boxes.forEach(function(b) { b.classList.remove('is-loading'); }); }
+
+  boxes.forEach(function(b) { b.classList.add('is-loading'); });
+  setTimeout(done, 2500);
+
+  fetch('/shows.json', { cache: 'no-cache' }).then(function(r) { return r.json(); }).then(function(all) {
+    var now = Date.now();
+    var next = all.filter(function(s) { return Date.parse(s.starts) + 3 * 3600000 > now; })
+      .sort(function(a, b) { return Date.parse(a.starts) - Date.parse(b.starts); });
+    if (!next.length) { return; }
+    boxes.forEach(function(box) {
+      var limit = parseInt(box.dataset.shows, 10) || next.length;
+      var ul = el('ul', 'show-list');
+      next.slice(0, limit).forEach(function(s) { ul.appendChild(row(s, !box.dataset.shows)); });
+      var old = box.querySelector('.shows-fallback');
+      old.parentNode.replaceChild(ul, old);
+      var feature = box.closest('.standup-feature');
+      if (feature && ul.children.length > 1) { feature.classList.add('many-shows'); }
+      if (next.length > limit) {
+        var a = el('a', 'all-shows', 'See all shows');
+        a.href = '/shows';
+        ul.parentNode.insertBefore(a, ul.nextSibling);
+      }
+    });
+  }).catch(function() {}).then(done);
+})();
