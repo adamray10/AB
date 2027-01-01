@@ -1344,3 +1344,6 @@ h2{ font-weight:700; letter-spacing:-.01em; }
   .many-shows .upcoming-shows{ grid-column:2; grid-row:1 / span 2; }
   .many-shows .standup-side > div:last-child{ grid-column:1; grid-row:2; }
 }
+
+/* Ticket link inside the Stand-Up page's shows box */
+.show-tickets{ display:inline-block; margin-top:.35rem; color:#e8c054; font-weight:700; font-size:.95rem; text-decoration:underline; text-underline-offset:3px; }

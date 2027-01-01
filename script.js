@@ -168,6 +168,7 @@ document.querySelectorAll('.ig-clip[data-src]').forEach(function(clip) {
     }
     if (s.entry) { info.appendChild(el('p', 'show-entry', s.entry)); }
     li.appendChild(info);
+    if (!full && s.link && s.linkLabel === 'Tickets') { info.appendChild(link('show-tickets', s.link, 'Tickets')); }
     if (full && s.link) { li.appendChild(link('show-link', s.link, s.linkLabel || 'Details')); }
     return li;
   }
