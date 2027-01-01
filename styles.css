@@ -1347,3 +1347,22 @@ h2{ font-weight:700; letter-spacing:-.01em; }
 
 /* Ticket link inside the Stand-Up page's shows box */
 .show-tickets{ display:inline-block; margin-top:.35rem; color:#e8c054; font-weight:700; font-size:.95rem; text-decoration:underline; text-underline-offset:3px; }
+
+/* About: photo beside the bio, with the Getting On still underneath */
+.about-still{ margin:3.25rem 0 0; }
+.about-still img{ display:block; width:100%; height:auto; border-radius:14px; }
+.about-still figcaption{ margin-top:.9rem; color:var(--muted); font-size:.97rem; }
+@media (min-width: 861px){
+  .about-page .about-split{
+    display:grid;
+    grid-template-columns:minmax(0, 5fr) minmax(0, 6fr);
+    gap:3rem;
+    align-items:start;
+    max-width:none;
+  }
+  .about-page .about-split .about-photo-wrap.about-photo-top{ margin:0 !important; }
+  .about-page .about-split .about-photo{ width:100%; max-width:none; }
+  .about-page .about-split .bio{ margin:0; max-width:none; }
+  .about-still img{ aspect-ratio:2.35 / 1; object-fit:cover; object-position:50% 0; }
+}
+@media (max-width: 860px){ .about-still{ margin-top:2.5rem; } }
